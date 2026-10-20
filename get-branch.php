@@ -8,7 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Get the current Git branch of a directory.
  *
  * @param string $dir The directory path.
- * @return string The branch name or an error message.
+ * @return string|WP_Error The branch name (or short commit hash when detached), or WP_Error.
  */
 function get_current_branch( $dir ) {
     $original_dir = $dir;
@@ -51,8 +51,8 @@ function get_current_branch( $dir ) {
         }
 
         // If we found a .git but couldn't resolve the branch, stop searching upwards.
-        return 'Git repo - branch not found';
+        return new WP_Error( 'show_prs_branch_not_found', 'Git repo - branch not found' );
     }
 
-    return 'Not a Git repository';
+    return new WP_Error( 'show_prs_not_a_repo', 'Not a Git repository' );
 }
